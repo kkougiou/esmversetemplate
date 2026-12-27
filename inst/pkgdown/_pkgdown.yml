@@ -1,0 +1,49 @@
+template:
+  bootstrap: 5
+  light-switch: true
+  math-rendering: katex
+  bslib:
+    primary: "#1d5b53"
+    link-color: "#17544c"
+    border-radius: 0.45rem
+    btn-border-radius: 0.35rem
+    pkgdown-nav-height: 62px
+
+navbar:
+  structure:
+    left: [intro, reference, articles, news]
+    right: [ecosystem, search, lightswitch, github]
+  components:
+    ecosystem:
+      text: Ecosystem
+      menu:
+        - text: "ESM-verse Hub"
+        - text: "esmverse (suite overview & Crete case studies)"
+          href: https://kkougiou.github.io/esmverse/
+        - text: "---------"
+        - text: "Modelling & Null Inference"
+        - text: "bivrfexact (exact compiled bivariate RFs)"
+          href: https://kkougiou.github.io/bivrfexact/
+        - text: "fastesm (end-to-end bivariate ESMs)"
+          href: https://kkougiou.github.io/fastesm/
+        - text: "fastnulls (spatial & community null models)"
+          href: https://kkougiou.github.io/fastnulls/
+        - text: "---------"
+        - text: "Macroecology, Conservation & Cartography"
+        - text: "fastbiodiv (alpha/beta/zeta, CANAPE & hotspots)"
+          href: https://kkougiou.github.io/fastbiodiv/
+        - text: "fastcons (velocity, connectivity, EDGE2 & prioritization)"
+          href: https://kkougiou.github.io/fastcons/
+        - text: "fastrelief (Imhof relief maps & diagnostic plots)"
+          href: https://kkougiou.github.io/fastrelief/
+        - text: "---------"
+        - text: "Install from R-universe"
+          href: https://kkougiou.r-universe.dev
+
+footer:
+  structure:
+    left: [developed_by, licence]
+    right: [built_with, cite]
+  components:
+    licence: "Licensed under GNU GPL v3.0 only (GPL-3)."
+    cite: "Cite methods with esmverse::esmverse_cite()."

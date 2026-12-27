@@ -1,0 +1,8 @@
+docs/
+Meta/
+*.tar.gz
+*.Rcheck/
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata

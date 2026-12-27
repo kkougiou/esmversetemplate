@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite this software if you use it."
+type: software
+title: "Shared 'pkgdown' Website Template for the ESM-verse Suite"
+authors:
+  - family-names: "Kougioumoutzis"
+    given-names: "Konstantinos"
+    email: kkougiou@aua.gr
+    orcid: "https://orcid.org/0000-0002-6938-3025"
+version: 0.1.0
+
+date-released: 2026-12-27

@@ -1,0 +1,65 @@
+# Shared theme R CMD check and minimal consumer pkgdown smoke test.
+name: Check and render template
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: r-lib/actions/setup-pandoc@v2
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: any::rcmdcheck
+      - name: Check the package
+        shell: Rscript {0}
+        run: |
+          rcmdcheck::rcmdcheck(args = "--no-manual", error_on = "warning")
+      - name: Install template
+        run: R CMD INSTALL .
+      - name: Render a minimal consumer site
+        shell: Rscript {0}
+        run: |
+          print(find.package("esmversetemplate"))
+          print(packageVersion("esmversetemplate"))
+          site <- tempfile("consumer-")
+          dir.create(site)
+          writeLines(c(
+            "Package: themecheck",
+            "Title: Shared Theme Check",
+            "Version: 0.0.1",
+            "Description: A minimal website for testing the installed template.",
+            "Authors@R: person('Theme', 'Tester', role = c('aut', 'cre'), email = 'tester@example.org')",
+            "URL: https://example.org/themecheck/",
+            "License: GPL-3"
+          ), file.path(site, "DESCRIPTION"))
+          file.create(file.path(site, "NAMESPACE"))
+          writeLines(c("# themecheck", "", "Theme example."), file.path(site, "README.md"))
+          writeLines(c("url: https://example.org/themecheck/", "template:", "  package: esmversetemplate", "  bootstrap: 5"),
+                     file.path(site, "_pkgdown.yml"))
+          library_dir <- tempfile("smoke-library-")
+          dir.create(library_dir)
+          .libPaths(c(library_dir, .libPaths()))
+          install.packages(site, repos = NULL, type = "source", lib = library_dir)
+          stopifnot(requireNamespace("themecheck", quietly = TRUE))
+          pkgdown::build_site(pkg = site, install = FALSE, new_process = FALSE, preview = FALSE)
+          home <- file.path(site, "docs", "index.html")
+          html <- paste(readLines(home, warn = FALSE), collapse = " ")
+          stopifnot(
+            grepl("Theme example.", html, fixed = TRUE),
+            grepl("kkougiou.github.io/fastnulls/", html, fixed = TRUE),
+            grepl("esmverse_cite", html, fixed = TRUE),
+            file.exists(file.path(site, "docs", "lightswitch.js"))
+          )
+          message("Consumer site verified at ", home)

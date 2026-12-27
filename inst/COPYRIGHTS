@@ -1,0 +1,34 @@
+Third-Party Notices for esmversetemplate
+========================================
+
+1. Bootstrap / bslib color mode toggler (`inst/pkgdown/BS5/assets/lightswitch.js`)
+   Adapted from Bootstrap's color mode toggler (Copyright 2011-2023 The Bootstrap
+   Authors) and pkgdown/bslib adaptations, licensed under the Creative Commons
+   Attribution 3.0 Unported License (CC BY 3.0):
+   https://creativecommons.org/licenses/by/3.0/
+   https://creativecommons.org/licenses/by/3.0/legalcode.en
+   Local modifications: dark botanical-slate default theme, guarded storage
+   access, theme allowlist validation, and responsive horizontal scroll wrapper
+   for wide HTML tables.
+
+2. Embedded SVG architecture diagram fonts (across ESM-verse package websites)
+The package websites display diagrams embedded by the individual packages. These fonts are part of the diagrams, separate from the template code.
+
+All seven diagrams use TeX Gyre Pagella 2.501 (regular, bold and italic).
+Copyright 2006-2018 for TeX Gyre extensions by B. Jackowski, J.M. Nowacki, et al. (on behalf of TeX USERS GROUPS). Vietnamese characters were added by Han The Thanh.
+GUST Font License
+https://www.gust.org.pl/fonts/licenses/GUST-FONT-LICENSE.txt
+
+esmverse (WOFF v1) — InconsolataN 1.02
+Copyright (c) 2006-2012, Raph Levien (firstname.lastname@gmail.com), Copyright (c) 2011-2012, Cyreal (cyreal.org), Copyright (c) 2013--2019 Michael Sharpe (msharpe@ucsd.edu).
+Licensed under SIL font license.
+
+fastrelief (OpenType CFF) — Inconsolatazi4 1.015
+Copyright (c) 2006-2012, Raph Levien (firstname.lastname@gmail.com), Copyright (c) 2011-2012, Cyreal (cyreal.org), Copyright (c) 2013--2016 Michael Sharpe (msharpe@ucsd.edu).
+Licensed under SIL font license.
+
+bivrfexact, fastnulls, fastesm, fastbiodiv and fastcons (WOFF2) — Inconsolata 3.001
+Copyright 2006 The Inconsolata Project Authors (https://github.com/cyrealtype/Inconsolata)
+
+Inconsolata fonts — SIL Open Font License 1.1
+https://openfontlicense.org/open-font-license-official-text/

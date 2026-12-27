@@ -1,0 +1,619 @@
+/* ============================================================================
+ * ESM-verse Shared Botanical-Slate Stylesheet (esmversetemplate)
+ * Restores 100% of validated HEAD~1 extra.css + adds publication-grade tables,
+ * collapsible .code-fold blocks, Bootstrap 5 tabsets, Quarto callouts, and
+ * full [data-bs-theme="dark"] light-switch parity.
+ * ============================================================================ */
+
+/* 1. Full-justified prose with crisp left alignment on structured elements */
+main p,
+main li,
+.section p,
+.section li,
+.callout p,
+.callout li,
+.callout-body p,
+.callout-body li,
+.esm-callout p,
+.esm-callout li {
+  text-align: justify;
+  hyphens: auto;
+}
+
+pre,
+code,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.navbar,
+.navbar li,
+.badge,
+.callout-title,
+.callout-header,
+.esm-callout-title,
+.nav-tabs,
+.nav-tabs li {
+  text-align: left;
+  hyphens: none;
+}
+
+/* Keep display equations strictly inside the main column (never overlapping TOC) */
+main .katex-display,
+main span.math.display,
+.katex-display {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+main table,
+main table th,
+main table td,
+main table th[style],
+main table td[style],
+main table p,
+main table li {
+  text-align: center !important;
+  hyphens: none;
+}
+
+/* 2. Validated high-contrast dark botanical-slate code blocks */
+div.sourceCode {
+  background: #12201e;
+  border: 1px solid #233c38;
+  border-radius: 9px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(12, 26, 24, 0.12);
+  margin: 0.9rem 0 1.1rem 0;
+}
+
+div.sourceCode pre.sourceCode {
+  background: #12201e;
+  color: #e8f1ee;
+  border: none;
+  margin-bottom: 0;
+  padding: 0.9rem 1.05rem;
+}
+
+div.sourceCode code span { color: #e8f1ee; }
+div.sourceCode code span.co { color: #7fa69c; font-style: italic; }
+div.sourceCode code span.kw,
+div.sourceCode code span.cf { color: #ff9f7a; font-weight: 600; }
+div.sourceCode code span.fu { color: #7dd3c8; }
+div.sourceCode code span.st,
+div.sourceCode code span.ch { color: #b5e48c; }
+div.sourceCode code span.dv,
+div.sourceCode code span.fl,
+div.sourceCode code span.cn { color: #f6c86e; }
+div.sourceCode code span.op,
+div.sourceCode code span.ot { color: #9ec4bc; }
+div.sourceCode code span.at { color: #c7b8ff; }
+
+/* Ensure downlit links inside dark code blocks stay crisp and legible */
+div.sourceCode a {
+  color: #8ee3d8;
+  text-decoration-color: rgba(142, 227, 216, 0.45);
+}
+
+div.sourceCode a:hover {
+  color: #c2f5ee;
+}
+
+/* 3. Distinct cool-sage R console output blocks */
+pre:not(.sourceCode) {
+  background: #e8f0ec;
+  color: #172926;
+  border: 1px solid #bfd2c9;
+  border-left: 4px solid #1d5b53;
+  border-radius: 0 8px 8px 8px;
+  padding: 0.85rem 1rem;
+  margin: 0.75rem 0 1.1rem 0;
+}
+
+/* 4. Crisp inline code badges (prose, tables, captions, and headings) */
+p code,
+li code,
+td code,
+th code,
+figcaption code {
+  background: #e5efe9;
+  color: #0f3d37;
+  border: 1px solid #c5d7ce;
+  border-radius: 4px;
+  padding: 0.08em 0.34em;
+  font-size: 0.88em;
+}
+
+h1 code,
+h2 code,
+h3 code,
+h4 code {
+  background: #e5efe9;
+  color: #0f3d37;
+  border: 1px solid #c5d7ce;
+  border-radius: 5px;
+  padding: 0.05em 0.32em;
+  font-size: 0.84em;
+  font-weight: 600;
+  vertical-align: baseline;
+}
+
+h1 a code,
+h2 a code,
+h3 a code,
+h4 a code {
+  color: #0f3d37;
+}
+
+/* 5. Publication-grade HTML tables (centred when narrow, contained horizontal scroll when wide) */
+.esm-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.15rem 0 1.45rem 0;
+}
+
+.esm-table-wrap > table,
+.esm-table-wrap > table.table {
+  margin: 0 auto;
+}
+
+main table,
+main table.table {
+  display: table;
+  width: auto;
+  min-width: 56%;
+  max-width: 100%;
+  border-collapse: collapse;
+  margin: 1.15rem auto 1.45rem auto;
+  overflow: visible;
+  font-size: 0.92rem;
+  line-height: 1.48;
+  border-top: 2px solid #1d5b53;
+  border-bottom: 2px solid #1d5b53;
+}
+
+@media (max-width: 767.98px) {
+  main table:not(.esm-wrapped-table),
+  main table.table:not(.esm-wrapped-table) {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+  }
+}
+
+main table caption {
+  caption-side: top;
+  font-weight: 600;
+  color: #172926;
+  padding-bottom: 0.45rem;
+  font-size: 0.94rem;
+}
+
+main table thead th {
+  background-color: #e8f0ec;
+  color: #12201e;
+  font-weight: 600;
+  padding: 0.58rem 0.78rem;
+  border-bottom: 1.5px solid #1d5b53;
+  vertical-align: bottom;
+}
+
+main table tbody td {
+  padding: 0.52rem 0.78rem;
+  border-bottom: 1px solid #d7e3de;
+  vertical-align: middle;
+}
+
+main table tbody tr:nth-child(even) {
+  background-color: #f7faf9;
+}
+
+main table tbody tr:hover {
+  background-color: #eef5f2;
+}
+
+/* 6. Collapsible code-fold toggle (native Quarto & precomputed HTML details) */
+details.code-fold {
+  margin: 0.65rem 0 1.05rem 0;
+}
+
+details.code-fold > summary {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #174b44;
+  background-color: #edf4f1;
+  border: 1px solid #bfd2c9;
+  border-radius: 0.4rem;
+  padding: 0.28rem 0.78rem;
+  margin-bottom: 0.45rem;
+  user-select: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+details.code-fold > summary:hover {
+  background-color: #dfece6;
+  border-color: #1d5b53;
+}
+
+details.code-fold[open] > summary {
+  margin-bottom: 0.55rem;
+}
+
+/* 7. Bootstrap 5 tabsets (.esm-tabs & .panel-tabset) */
+.esm-tabs,
+.panel-tabset {
+  margin: 1.15rem 0 1.55rem 0;
+}
+
+.esm-tabs .nav-tabs,
+.panel-tabset .nav-tabs {
+  border-bottom: 2px solid #bfd2c9;
+  gap: 0.25rem;
+}
+
+.esm-tabs .nav-tabs .nav-link,
+.panel-tabset .nav-tabs .nav-link {
+  color: #2b4540;
+  font-weight: 500;
+  border: 1px solid transparent;
+  border-top-left-radius: 0.4rem;
+  border-top-right-radius: 0.4rem;
+  padding: 0.45rem 0.9rem;
+}
+
+.esm-tabs .nav-tabs .nav-link:hover,
+.panel-tabset .nav-tabs .nav-link:hover {
+  background-color: #eff6f3;
+  border-color: #d1e0da #d1e0da transparent;
+}
+
+.esm-tabs .nav-tabs .nav-link.active,
+.panel-tabset .nav-tabs .nav-link.active {
+  color: #12201e;
+  font-weight: 600;
+  background-color: #ffffff;
+  border-color: #1d5b53 #1d5b53 #ffffff;
+  border-top-width: 2.5px;
+}
+
+.esm-tabs .tab-content,
+.panel-tabset .tab-content {
+  border: 1px solid #d7e3de;
+  border-top: none;
+  border-radius: 0 0 0.45rem 0.45rem;
+  padding: 1rem 1.15rem 0.85rem 1.15rem;
+  background-color: #ffffff;
+}
+
+/* 8. Ecological & methodological callouts (.esm-callout & .callout) */
+.esm-callout,
+.callout {
+  margin: 1.15rem 0 1.35rem 0;
+  border-radius: 0 0.45rem 0.45rem 0;
+  border: 1px solid #cfe0d8;
+  border-left: 4.5px solid #1d5b53;
+  background-color: #f4f8f6;
+  padding: 0.85rem 1.1rem;
+}
+
+.esm-callout .esm-callout-title,
+.callout .callout-title,
+.callout .callout-header {
+  font-weight: 700;
+  color: #133c36;
+  margin-bottom: 0.4rem;
+  font-size: 0.98rem;
+}
+
+.esm-callout p:last-child,
+.callout p:last-child {
+  margin-bottom: 0;
+}
+
+.esm-callout.esm-callout-warning,
+.callout.callout-warning {
+  border-color: #e9d1b5;
+  border-left-color: #b85d19;
+  background-color: #fdf7f0;
+}
+
+.esm-callout.esm-callout-warning .esm-callout-title,
+.callout.callout-warning .callout-title,
+.callout.callout-warning .callout-header {
+  color: #7c3b0b;
+}
+
+.esm-callout.esm-callout-tip,
+.callout.callout-tip {
+  border-color: #bed9ce;
+  border-left-color: #1d5b53;
+  background-color: #f1f8f5;
+}
+
+.esm-callout.esm-callout-note,
+.callout.callout-note {
+  border-color: #c5d6e4;
+  border-left-color: #2b5f8a;
+  background-color: #f3f7fb;
+}
+
+.esm-callout.esm-callout-note .esm-callout-title {
+  color: #1e4668;
+}
+
+/* 9. Full-width crisp figures, maps & generous desktop hero diagrams (keeping right sidebar pinned) */
+@media (min-width: 1200px) {
+  .row > main.col-md-9 {
+    flex: 1 1 0%;
+    width: auto;
+    max-width: 58rem;
+  }
+  .row > aside.col-md-3 {
+    flex: 0 0 17.5rem;
+    width: 17.5rem;
+    margin-left: 2rem;
+  }
+}
+
+@media (min-width: 1400px) {
+  body > .container {
+    max-width: 1360px;
+  }
+}
+
+main img.esm-hero-diagram {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1.1rem auto 0.75rem auto;
+  border-radius: 14px;
+}
+
+main figure,
+main .figure,
+main .quarto-figure {
+  margin: 1.15rem 0 1.45rem 0;
+  width: 100%;
+}
+
+main figure img,
+main .figure img,
+main .quarto-figure img,
+main p > img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+main figcaption,
+main figcaption p,
+main .figure p.caption,
+main p.esm-fig-caption {
+  font-size: 0.90rem;
+  color: #3a4f4b;
+  margin-top: 0.45rem;
+  line-height: 1.48;
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* 10. Dark-mode parity for light-switch: true (default appearance) */
+[data-bs-theme="dark"] {
+  --bs-body-bg: #0f1716;
+  --bs-body-color: #e2ece9;
+  --bs-link-color: #7dd3c8;
+  --bs-link-color-rgb: 125, 211, 200;
+  --bs-link-hover-color: #a8ebe2;
+  --bs-link-hover-color-rgb: 168, 235, 226;
+
+  .navbar {
+    background-color: #13211f !important;
+    border-bottom: 1px solid #243c38;
+  }
+
+  .navbar .nav-link,
+  .navbar .navbar-brand {
+    color: #e2ece9;
+  }
+
+  .navbar .nav-link:hover,
+  .navbar .nav-link.active {
+    color: #8ee3d8;
+  }
+
+  .dropdown-menu {
+    background-color: #152522;
+    border-color: #294540;
+  }
+
+  .dropdown-item {
+    color: #dbe9e5;
+  }
+
+  .dropdown-item:hover {
+    background-color: #1e3531;
+    color: #9ce6dc;
+  }
+
+  pre:not(.sourceCode) {
+    background: #172624;
+    color: #dbe9e5;
+    border-color: #2a4641;
+    border-left-color: #54b8aa;
+  }
+
+  p code,
+  li code,
+  td code,
+  th code,
+  figcaption code {
+    background: #1b2f2c;
+    color: #9ce6dc;
+    border-color: #2d4c47;
+  }
+
+  h1 code,
+  h2 code,
+  h3 code,
+  h4 code,
+  h1 a code,
+  h2 a code,
+  h3 a code,
+  h4 a code {
+    background: #1a302d;
+    color: #9ce6dc;
+    border-color: #2f544e;
+  }
+
+  main figure img,
+  main .figure img,
+  main .quarto-figure img,
+  main p > img {
+    border-radius: 7px;
+    border: 1px solid #263f3b;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Prevent pkgdown dark-mode colour inversion from blacking out scientific plots & maps */
+  img.r-plt,
+  pre .r-plt.img img,
+  .cell-output-display img,
+  main figure img[src$=".svg"],
+  main p > img[src$=".svg"]:not(.esm-hero-diagram) {
+    filter: none !important;
+  }
+
+  img.r-plt,
+  pre .r-plt.img img,
+  .cell-output-display img {
+    background-color: #ffffff;
+  }
+
+  main table {
+    border-top-color: #4aa89b;
+    border-bottom-color: #4aa89b;
+  }
+
+  main table caption {
+    color: #cde0db;
+  }
+
+  main table thead th {
+    background-color: #192b28;
+    color: #eef6f4;
+    border-bottom-color: #4aa89b;
+  }
+
+  main table tbody td {
+    border-bottom-color: #253d39;
+  }
+
+  main table tbody tr:nth-child(even) {
+    background-color: #142220;
+  }
+
+  main table tbody tr:hover {
+    background-color: #1c312e;
+  }
+
+  details.code-fold > summary {
+    color: #9ce6dc;
+    background-color: #182b28;
+    border-color: #2e4f49;
+  }
+
+  details.code-fold > summary:hover {
+    background-color: #213a36;
+    border-color: #54b8aa;
+  }
+
+  .esm-tabs .nav-tabs,
+  .panel-tabset .nav-tabs {
+    border-bottom-color: #2d4b46;
+  }
+
+  .esm-tabs .nav-tabs .nav-link,
+  .panel-tabset .nav-tabs .nav-link {
+    color: #a8cbc4;
+  }
+
+  .esm-tabs .nav-tabs .nav-link:hover,
+  .esm-tabs .nav-tabs .nav-link:focus-visible,
+  .panel-tabset .nav-tabs .nav-link:hover,
+  .panel-tabset .nav-tabs .nav-link:focus-visible {
+    color: #eef6f4;
+    background-color: #1c312e;
+    border-color: #355852 #355852 transparent;
+  }
+
+  .esm-tabs .nav-tabs .nav-link.active,
+  .panel-tabset .nav-tabs .nav-link.active {
+    color: #eef6f4;
+    background-color: #14211f;
+    border-color: #4aa89b #4aa89b #14211f;
+  }
+
+  .esm-tabs .tab-content,
+  .panel-tabset .tab-content {
+    background-color: #14211f;
+    border-color: #2a4440;
+  }
+
+  .esm-callout,
+  .callout {
+    background-color: #152422;
+    border-color: #2a4540;
+    border-left-color: #4aa89b;
+  }
+
+  .esm-callout .esm-callout-title,
+  .callout .callout-title,
+  .callout .callout-header {
+    color: #9ce6dc;
+  }
+
+  .esm-callout.esm-callout-warning,
+  .callout.callout-warning {
+    background-color: #251c14;
+    border-color: #553b22;
+    border-left-color: #e08d45;
+  }
+
+  .esm-callout.esm-callout-warning .esm-callout-title,
+  .callout.callout-warning .callout-title,
+  .callout.callout-warning .callout-header {
+    color: #f4b77d;
+  }
+
+  .esm-callout.esm-callout-note,
+  .callout.callout-note {
+    background-color: #14202b;
+    border-color: #284259;
+    border-left-color: #63a4d8;
+  }
+
+  .esm-callout.esm-callout-note .esm-callout-title {
+    color: #96c7ee;
+  }
+
+  main figcaption,
+  main figcaption p,
+  main .figure p.caption,
+  main p.esm-fig-caption {
+    color: #a4bbb6;
+  }
+}
