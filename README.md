@@ -1,5 +1,7 @@
 # esmversetemplate
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25688041.svg)](https://doi.org/10.5281/zenodo.25688041)
+
 Shared Bootstrap 5 `pkgdown` template package for the seven-package **ESM-verse** suite (`bivrfexact`, `fastnulls`, `fastrelief`, `fastesm`, `fastbiodiv`, `fastcons`, and `esmverse`).
 
 ## Purpose

@@ -8,5 +8,8 @@ authors:
     email: kkougiou@aua.gr
     orcid: "https://orcid.org/0000-0002-6938-3025"
 version: 0.1.0
-
+doi: 10.5281/zenodo.25688041
 date-released: 2026-12-27
+license: GPL-3.0-only
+repository-code: "https://github.com/kkougiou/esmversetemplate"
+url: "https://kkougiou.github.io/esmverse"
